@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Warm Obsidian & Champagne Palette */
+  --color-obsidian: #111110;
+  --color-espresso: #191816;
+  --color-stone: #22201d;
+  --color-stone-border: #2e2b27;
+  --color-user-bubble: #2a2723;
+  --color-user-border: #3a352f;
+  --color-alabaster: #f4f1ea;
+  --color-sand: #a39e93;
+  --color-champagne: #c89b6e;
+  --color-champagne-hover: #d4aa7e;
+
+  /* Organic Voice Orb States */
+  --color-orb-idle: #c89b6e;
+  --color-orb-listening: #5e8b7e;
+  --color-orb-thinking: #d4a373;
+  --color-orb-speaking: #c97a5c;
+
+  /* Subtle Semantic */
+  --color-terracotta: #c97a5c;
+  --color-eucalyptus: #5e8b7e;
+  --color-amber-sand: #d4a373;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, Cambria, serif;
+}
+
+:root {
+  --bg-obsidian: #111110;
+  --bg-espresso: #191816;
+  --bg-stone: #22201d;
+  --border-stone: #2e2b27;
+  --bg-user-bubble: #2a2723;
+  --border-user-bubble: #3a352f;
+  --text-alabaster: #f4f1ea;
+  --text-sand: #a39e93;
+  --accent-champagne: #c89b6e;
+  --orb-idle: #c89b6e;
+  --orb-listening: #5e8b7e;
+  --orb-thinking: #d4a373;
+  --orb-speaking: #c97a5c;
+}
+
+@keyframes orb-breathe-idle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.94;
+  }
+}
+
+@keyframes orb-breathe-listen {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-morph-think {
+  0% {
+    transform: rotate(0deg) scale(1);
+    border-radius: 52% 48% 54% 46% / 48% 54% 46% 52%;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+    border-radius: 46% 54% 48% 52% / 54% 46% 52% 48%;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    border-radius: 52% 48% 54% 46% / 48% 54% 46% 52%;
+  }
+}
+
+@keyframes orb-pulse-speak {
+  0%, 100% {
+    transform: scale(1.02);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes waveform-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-alabaster);
+  overflow-x: hidden;
+  color-scheme: dark;
+}
+
+/* Subtle warm custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2b27;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #433e38;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-champagne);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(200, 155, 110, 0.32);
+  color: var(--text-alabaster);
+}
+
+.voice-orb-layer {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

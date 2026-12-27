@@ -1,0 +1,12 @@
+export type ChatMode = 'text' | 'voice';
+
+export type ChatRole = 'user' | 'assistant' | 'system';
+
+export interface ChatMessage {
+  id: string;
+  role: ChatRole;
+  content: string;
+  timestamp: number;
+  mode?: ChatMode;
+  interrupted?: boolean;
+}
